@@ -1,0 +1,62 @@
+{
+  "name": "@cjintheloop/seo-mcp",
+  "version": "0.1.1",
+  "description": "SEO + AI-search ranking MCP server: Google Search Console, GA4, Bing Webmaster, IndexNow, site crawling, AI-readiness and AI-visibility (ChatGPT/Claude/Perplexity) checks.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "seo-mcp": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/cli.js",
+    "pack:ellie": "npm run build && npm pack --pack-destination ../../seo-buddy/vendor"
+  },
+  "keywords": [
+    "mcp",
+    "seo",
+    "search-console",
+    "google-analytics",
+    "bing-webmaster",
+    "indexnow",
+    "geo",
+    "ai-search",
+    "llms-txt"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CJinTheLoop/seo-mcp.git"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "node-html-parser": "^9.0.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.6",
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

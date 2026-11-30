@@ -1,0 +1,77 @@
+# seo-mcp
+
+An MCP server that helps your agent rank a site in **Google, Bing and AI answer engines** (ChatGPT search, Claude, Perplexity, Google AI Overviews, Copilot).
+
+- **Google**: Search Console performance (query/page/device/country/date, period compare), URL Inspection, sitemaps, GA4 reports (incl. AI referral traffic), PageSpeed / Core Web Vitals
+- **Bing**: Webmaster Tools queries/pages/traffic, crawl health, URL info, keyword research, URL submission, **IndexNow**
+- **Crawler**: robots-aware, sitemap-seeded; broken pages/links, redirects, titles, meta, canonicals, noindex, duplicates, orphans, schema
+- **AI search**: readiness score (AI crawler access, JS-only content, structured data, answer-ready structure, freshness, llms.txt) and live **AI-visibility checks** (is your site cited for a prompt, and who is instead)
+- **seo_audit**: everything combined into a ranked action plan (create / improve / prune / consolidate / redirect)
+
+Runs locally with **your own keys**. Nothing is sent anywhere except the APIs you connect.
+
+## Install
+
+Claude Code:
+
+```bash
+claude mcp add seo -- npx -y @cjintheloop/seo-mcp
+```
+
+Any MCP client (JSON config):
+
+```json
+{ "mcpServers": { "seo": { "command": "npx", "args": ["-y", "@cjintheloop/seo-mcp"] } } }
+```
+
+Crawling, `scan_page`, `ai_readiness` and `page_speed` work with no setup.
+
+## Connect data sources (optional)
+
+```bash
+npx @cjintheloop/seo-mcp login google            # browser login, your own OAuth client (below)
+npx @cjintheloop/seo-mcp login bing <api-key>     # Bing Webmaster Tools → Settings → API access
+npx @cjintheloop/seo-mcp login indexnow <key>     # host https://<site>/<key>.txt containing the key
+npx @cjintheloop/seo-mcp login pagespeed <key>    # Google API key (raises PageSpeed limits)
+npx @cjintheloop/seo-mcp login anthropic <key>    # AI-visibility checks + written action plans
+npx @cjintheloop/seo-mcp status
+```
+
+Keys are stored in `~/.config/seo-mcp/config.json` (mode 600). Change the location with `SEO_MCP_CONFIG`. Environment variables override the file: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, `BING_API_KEY`, `INDEXNOW_KEY`, `GOOGLE_API_KEY`, `ANTHROPIC_API_KEY`.
+
+**Google OAuth client:**
+
+1. In Google Cloud Console → APIs & Services, enable *Google Search Console API*, *Google Analytics Data API* and *Google Analytics Admin API*.
+2. Create an OAuth client of type **Desktop app**.
+3. Run `login google` and paste the client ID and secret.
+
+Access is read-only (`webmasters.readonly`, `analytics.readonly`).
+
+## HTTP mode
+
+```bash
+SEO_MCP_TOKEN=$(openssl rand -hex 24) npx @cjintheloop/seo-mcp http --port 3100
+```
+
+Clients connect to `http://host:3100/` with `Authorization: Bearer $SEO_MCP_TOKEN`.
+
+## As a library
+
+```ts
+import { crawlSite, aiReadiness, searchAnalytics, googleAuthFromRefreshToken, bing, runAudit } from "@cjintheloop/seo-mcp";
+```
+
+All engine functions are stateless: Google calls take a `GoogleAuth` (`{ getAccessToken() }`), Bing calls take `{ apiKey }`, and the crawler exposes `crawlStep()` over a serializable state, so serverless hosts can run long crawls in chunks.
+
+## Development
+
+```bash
+npm install && npm run build && npm test   # Node ≥ 22.18 (runs .ts tests natively)
+```
+
+## License
+
+MIT
+
+> Private package on GitHub Packages. Add to `~/.npmrc`:
+> `@cjintheloop:registry=https://npm.pkg.github.com` and `//npm.pkg.github.com/:_authToken=${NPM_TOKEN}` (a GitHub token with `read:packages`).

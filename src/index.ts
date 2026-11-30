@@ -1,0 +1,21 @@
+/** seo-mcp as a library: the SEO / AI-search engine behind the MCP server, usable from any host. */
+export * from "./types.ts";
+export * from "./bing.ts";
+export * from "./google/api.ts";
+export * from "./google/oauth.ts";
+export * from "./scan/robots.ts";
+export * from "./scan/page.ts";
+export * from "./scan/fetch.ts";
+export * from "./scan/site.ts";
+export * from "./scan/crawl.ts";
+export * from "./geo/bots.ts";
+export * from "./geo/readiness.ts";
+export * from "./geo/visibility.ts";
+export * from "./audit/index.ts";
+export { scanFindings, aiVisibilityFindings, technicalActions } from "./audit/technical.ts";
+export { generateTips } from "./audit/tips.ts";
+export { scoreAudit, type ScoredFinding, type AuditBundle } from "./audit/score.ts";
+export { buildChartMetrics, filterScopedFindings, siteHostFromGsc, urlMatchesSite, type ChartMetrics } from "./audit/metrics.ts";
+export { seoTools, SeoToolError, type SeoTool } from "./tools.ts";
+export { createSeoServer, runSeoTool, SERVER_INSTRUCTIONS } from "./server.ts";
+export { contextFromConfig, loadConfig, saveConfig, configPath, type SeoConfig, type ToolContext } from "./config.ts";
