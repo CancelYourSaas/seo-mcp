@@ -7,8 +7,8 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 test("stdio MCP: initialize, list tools, call tools", async () => {
-  const env = { ...process.env, SEO_MCP_CONFIG: join(mkdtempSync(join(tmpdir(), "seo-mcp-")), "c.json") };
-  for (const k of ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN", "BING_API_KEY", "ANTHROPIC_API_KEY"]) delete env[k];
+  const env = { ...process.env, HOME: mkdtempSync(join(tmpdir(), "seo-home-")), SEO_MCP_CONFIG: join(mkdtempSync(join(tmpdir(), "seo-mcp-")), "c.json") };
+  for (const k of ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN", "BING_API_KEY", "ANTHROPIC_API_KEY", "CANCELYOURSAAS_KEY"]) delete env[k];
   const child = spawn(process.execPath, [join(import.meta.dirname, "../dist/cli.js")], { env, stdio: ["pipe", "pipe", "pipe"] });
   let buf = "";
   const waiters = new Map<number, (m: any) => void>();
@@ -45,6 +45,12 @@ test("stdio MCP: initialize, list tools, call tools", async () => {
     const ssrf = await rpc("tools/call", { name: "scan_page", arguments: { url: "http://169.254.169.254/latest" } });
     assert.equal(ssrf.result.isError, true);
     assert.match(ssrf.result.content[0].text, /Refusing/);
+    for (const name of ["seo_audit", "ai_visibility_check"]) {
+      assert.match(list.result.tools.find((t: { name: string }) => t.name === name).description, /^\(All-Access\)/);
+      const gated = await rpc("tools/call", { name, arguments: { url: "https://example.com", site: "example.com", prompts: ["x y z"] } });
+      assert.equal(gated.result.isError, true);
+      assert.equal(gated.result.content[0].text, `${name} is part of All-Access. Get a key at https://cancelyoursaas.com/#pricing, then run: npx -y @cancelyoursaas/seo-mcp login <key> (or set CANCELYOURSAAS_KEY).`);
+    }
   } finally {
     child.kill();
   }

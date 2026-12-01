@@ -25,10 +25,12 @@ export type SeoTool = {
   description: string;
   input: z.ZodObject;
   readOnly?: boolean;
+  /** Needs a valid All-Access licence (enforced by runSeoTool / createSeoServer). */
+  pro?: boolean;
   handler: (ctx: ToolContext, args: Record<string, unknown>) => Promise<unknown>;
 };
 
-function tool<S extends z.ZodObject>(t: { name: string; title: string; description: string; input: S; readOnly?: boolean; handler: (ctx: ToolContext, a: z.infer<S>) => Promise<unknown> }): SeoTool {
+function tool<S extends z.ZodObject>(t: { name: string; title: string; description: string; input: S; readOnly?: boolean; pro?: boolean; handler: (ctx: ToolContext, a: z.infer<S>) => Promise<unknown> }): SeoTool {
   return t as unknown as SeoTool;
 }
 
@@ -363,8 +365,9 @@ export const seoTools: SeoTool[] = [
   tool({
     name: "ai_visibility_check",
     title: "AI visibility check",
+    pro: true,
     description:
-      "Ask an AI search engine (Claude with live web search) each prompt a customer might ask, and report whether the site is mentioned or cited, and which competitor domains are cited instead. Costs one Claude call per prompt (needs ANTHROPIC_API_KEY). Use category-level prompts, not brand-name prompts.",
+      "(All-Access) Ask an AI search engine (Claude with live web search) each prompt a customer might ask, and report whether the site is mentioned or cited, and which competitor domains are cited instead. Costs one Claude call per prompt (needs ANTHROPIC_API_KEY). Use category-level prompts, not brand-name prompts.",
     input: z.object({ site: siteUrl, prompts: z.array(z.string().min(3).max(400)).min(1).max(10), brand_terms: z.array(z.string()).default([]) }),
     handler: async (ctx, a) => {
       if (!ctx.anthropic) throw new SeoToolError("AI visibility needs ANTHROPIC_API_KEY (or `seo-mcp login anthropic <key>`).");
@@ -387,8 +390,9 @@ export const seoTools: SeoTool[] = [
   tool({
     name: "seo_audit",
     title: "Full SEO + AI-search audit",
+    pro: true,
     description:
-      "One prioritized audit combining every connected source: site crawl, Google Search Console + GA4, Bing Webmaster, and optional AI-visibility prompts. Returns scores, findings and a ranked action plan (create / improve / prune / consolidate / redirect) with the exact fix for each.",
+      "(All-Access) One prioritized audit combining every connected source: site crawl, Google Search Console + GA4, Bing Webmaster, and optional AI-visibility prompts. Returns scores, findings and a ranked action plan (create / improve / prune / consolidate / redirect) with the exact fix for each.",
     input: z.object({
       url: siteUrl,
       gsc_site: z.string().optional().describe("Search Console property (enables Google data)"),

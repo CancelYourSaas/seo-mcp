@@ -5,8 +5,8 @@ An MCP server that helps your agent rank a site in **Google, Bing and AI answer 
 - **Google**: Search Console performance (query/page/device/country/date, period compare), URL Inspection, sitemaps, GA4 reports (incl. AI referral traffic), PageSpeed / Core Web Vitals
 - **Bing**: Webmaster Tools queries/pages/traffic, crawl health, URL info, keyword research, URL submission, **IndexNow**
 - **Crawler**: robots-aware, sitemap-seeded; broken pages/links, redirects, titles, meta, canonicals, noindex, duplicates, orphans, schema
-- **AI search**: readiness score (AI crawler access, JS-only content, structured data, answer-ready structure, freshness, llms.txt) and live **AI-visibility checks** (is your site cited for a prompt, and who is instead)
-- **seo_audit**: everything combined into a ranked action plan (create / improve / prune / consolidate / redirect)
+- **AI search**: readiness score (AI crawler access, JS-only content, structured data, answer-ready structure, freshness, llms.txt) and live **AI-visibility checks** (All-Access; is your site cited for a prompt, and who is instead)
+- **seo_audit** (All-Access): everything combined into a ranked action plan (create / improve / prune / consolidate / redirect)
 
 Runs locally with **your own keys**. Nothing is sent anywhere except the APIs you connect.
 
@@ -25,6 +25,19 @@ Any MCP client (JSON config):
 ```
 
 Crawling, `scan_page`, `ai_readiness` and `page_speed` work with no setup.
+
+## Free vs All-Access
+
+Free, no key: `status`, `crawl_site`, `scan_page`, `ai_readiness`, `page_speed`, and all Google, Bing, GA4 and IndexNow tools (with your own accounts).
+
+All-Access key required: `ai_visibility_check` and `seo_audit`. They are listed for everyone; without a key they return an error with how to get one. Get a key at https://cancelyoursaas.com/#pricing, then:
+
+```bash
+npx -y @cancelyoursaas/seo-mcp login <key>     # saves it to ~/.config/cancelyoursaas/licence (mode 600)
+npx -y @cancelyoursaas/seo-mcp licence         # shows plan, customer id and expiry (never the key)
+```
+
+Or set `CANCELYOURSAAS_KEY`. Keys are checked offline; nothing is sent anywhere.
 
 ## Connect data sources (optional)
 
@@ -67,6 +80,7 @@ All engine functions are stateless: Google calls take a `GoogleAuth` (`{ getAcce
 
 ```bash
 npm install && npm run build && npm test   # Node ≥ 22.18 (runs .ts tests natively)
+# From source: use `node dist/cli.js` in place of `npx -y @cancelyoursaas/seo-mcp`
 ```
 
 ## License
