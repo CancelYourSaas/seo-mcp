@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { generateKeyPairSync, sign } from "node:crypto";
+import { spawnSync } from "node:child_process";
 import { mkdtempSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -66,4 +67,12 @@ test("gating: pro tools error without a key, free tools run; valid key unlocks",
   } finally {
     for (const [k, v] of [["HOME", prev.HOME], ["CANCELYOURSAAS_KEY", prev.KEY]] as const) v === undefined ? delete process.env[k] : (process.env[k] = v);
   }
+});
+
+test("cli: login <garbage> reports an invalid licence key; provider login still works", () => {
+  const run = (...a: string[]) => spawnSync(process.execPath, ["src/cli.ts", "login", ...a], { encoding: "utf8", env: { ...process.env, SEO_MCP_CONFIG: join(mkdtempSync(join(tmpdir(), "seo-")), "c.json") } });
+  const bad = run("garbage");
+  assert.match(bad.stderr, /Invalid licence key: not a CYS1 licence key/);
+  assert.equal(bad.status, 1);
+  assert.match(run("pagespeed", "k").stderr, /Saved pagespeed key/);
 });

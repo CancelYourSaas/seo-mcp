@@ -163,6 +163,13 @@ export async function pageSpeed(url: string, strategy: "mobile" | "desktop" = "m
       audits?: Record<string, { title: string; score: number | null; displayValue?: string; details?: { type?: string } }>;
     };
   };
+  if (res.status === 429 || /quota/i.test(data.error?.message || "")) {
+    throw new Error(
+      apiKey
+        ? "PageSpeed quota used up for your API key. Try again later."
+        : "PageSpeed's shared free quota is used up. Add your own free API key (Google Cloud Console, enable PageSpeed Insights API, create an API key), then run: npx -y @cancelyoursaas/seo-mcp login pagespeed <key> (or set GOOGLE_API_KEY).",
+    );
+  }
   if (!res.ok) throw new Error(`PageSpeed ${res.status}: ${data.error?.message || "failed"}`);
   const lh = data.lighthouseResult;
   const scores = Object.fromEntries(

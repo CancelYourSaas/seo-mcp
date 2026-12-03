@@ -109,10 +109,11 @@ async function main() {
     return log(`Licence: valid\nPlan: ${plan}\nCustomer: ${sub}\nExpires: ${exp === null ? "never" : new Date(exp * 1000).toISOString().slice(0, 10)}`);
   }
   if (cmd === "login") {
-    if (sub?.startsWith("CYS1.")) {
+    const keys: Record<string, keyof ReturnType<typeof loadConfig>> = { bing: "bingApiKey", indexnow: "indexNowKey", pagespeed: "pagespeedKey", anthropic: "anthropicKey" };
+    if (sub && sub !== "google" && !keys[sub]) {
       const v = verifyLicence(sub);
       if (!v.ok) {
-        log(`Invalid licence key (${v.reason}).`);
+        log(`Invalid licence key: ${v.reason}.`);
         process.exitCode = 1;
         return;
       }
@@ -120,7 +121,6 @@ async function main() {
       return log(`Licence saved to ${licenceFilePath()}\nPlan: ${v.licence.plan}\nCustomer: ${v.licence.sub}`);
     }
     if (sub === "google") return loginGoogle();
-    const keys: Record<string, keyof ReturnType<typeof loadConfig>> = { bing: "bingApiKey", indexnow: "indexNowKey", pagespeed: "pagespeedKey", anthropic: "anthropicKey" };
     if (sub && keys[sub] && value) {
       saveConfig({ [keys[sub]]: value.trim() });
       return log(`Saved ${sub} key to ${configPath()}`);

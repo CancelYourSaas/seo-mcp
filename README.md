@@ -24,7 +24,7 @@ Any MCP client (JSON config):
 { "mcpServers": { "seo": { "command": "npx", "args": ["-y", "@cancelyoursaas/seo-mcp"] } } }
 ```
 
-Crawling, `scan_page`, `ai_readiness` and `page_speed` work with no setup.
+Crawling, `scan_page`, `ai_readiness` and `page_speed` work with no setup (`page_speed` shares a free Google quota; if it runs out, add your own key with `login pagespeed <key>` below).
 
 ## Free vs All-Access
 
@@ -45,7 +45,7 @@ Or set `CANCELYOURSAAS_KEY`. Keys are checked offline; nothing is sent anywhere.
 npx @cancelyoursaas/seo-mcp login google            # browser login, your own OAuth client (below)
 npx @cancelyoursaas/seo-mcp login bing <api-key>     # Bing Webmaster Tools → Settings → API access
 npx @cancelyoursaas/seo-mcp login indexnow <key>     # host https://<site>/<key>.txt containing the key
-npx @cancelyoursaas/seo-mcp login pagespeed <key>    # Google API key (raises PageSpeed limits)
+npx @cancelyoursaas/seo-mcp login pagespeed <key>    # free Google API key (enable PageSpeed Insights API); needed once the shared quota runs out
 npx @cancelyoursaas/seo-mcp login anthropic <key>    # AI-visibility checks + written action plans
 npx @cancelyoursaas/seo-mcp status
 ```

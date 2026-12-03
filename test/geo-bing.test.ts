@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { pageSpeed } from "../src/google/api.ts";
 import { bing, indexNow, parseMsDate } from "../src/bing.ts";
 import { extractVisibility } from "../src/geo/visibility.ts";
 import { findingKey } from "../src/audit/index.ts";
@@ -59,6 +60,17 @@ test("Bing client: envelope, __type stripping, dates, errors, POST body", async 
     const r = await indexNow({ host: "x.se", key: "abcd1234-key", urls: ["https://x.se/a"] });
     assert.deepEqual([r.ok, r.status], [true, 202]);
     await assert.rejects(indexNow({ host: "x.se", key: "bad key!", urls: [] }), /IndexNow key/);
+  } finally {
+    globalThis.fetch = real;
+  }
+});
+
+test("pageSpeed: 429 gives a short message without the project number", async () => {
+  const real = globalThis.fetch;
+  globalThis.fetch = (async () =>
+    new Response(JSON.stringify({ error: { message: "Quota exceeded for ... project_number:12345" } }), { status: 429 })) as typeof fetch;
+  try {
+    await assert.rejects(pageSpeed("https://x.se/", "mobile", ""), (e: Error) => /shared free quota/.test(e.message) && /login pagespeed/.test(e.message) && !/12345/.test(e.message));
   } finally {
     globalThis.fetch = real;
   }
