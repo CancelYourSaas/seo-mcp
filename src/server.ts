@@ -1,7 +1,9 @@
+import { createRequire } from "node:module";
 import { McpServer } from "@modelcontextprotocol/server";
 import type { ToolContext } from "./config.ts";
 import { licenceStatus, proToolMessage } from "./licence.ts";
 import { SeoToolError, seoTools, type SeoTool } from "./tools.ts";
+const { version } = createRequire(import.meta.url)("../package.json") as { version: string }; // same path from src/ and dist/
 
 export const SERVER_INSTRUCTIONS = `seo-mcp: rank websites in Google, Bing and AI answer engines (ChatGPT search, Claude, Perplexity, Google AI Overviews, Copilot).
 Start with status. seo_audit and ai_visibility_check need an All-Access key (login <key> or CANCELYOURSAAS_KEY). No account needed for crawl_site, scan_page, ai_readiness and page_speed; Google and Bing tools need a connected account.
@@ -26,7 +28,7 @@ export async function runSeoTool(name: string, args: unknown, ctx: ToolContext, 
 
 /** MCP server exposing the tools. `getContext` lets HTTP hosts build credentials per request. */
 export function createSeoServer(getContext: () => ToolContext | Promise<ToolContext>, tools: SeoTool[] = seoTools, opts: GateOptions = {}) {
-  const server = new McpServer({ name: "seo-mcp", version: "0.2.0" }, { instructions: SERVER_INSTRUCTIONS });
+  const server = new McpServer({ name: "seo-mcp", version }, { instructions: SERVER_INSTRUCTIONS });
   for (const t of tools) {
     server.registerTool(
       t.name,
