@@ -76,6 +76,4 @@ npm install && npm run build && npm test   # Node ≥ 22.18 (runs .ts tests nati
 
 ## License
 
-[Elastic License 2.0](LICENSE) (source-available). Free to use, including at work. You may not offer it to others as
-a hosted or managed service, or remove or work around any license checks. For other terms, contact
-support@cancelyoursaas.com.
+[MIT](LICENSE). Free to use, change and share, including at work.
