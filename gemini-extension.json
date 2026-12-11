@@ -1,0 +1,14 @@
+{
+  "name": "seo-mcp",
+  "version": "0.3.2",
+  "description": "SEO and AI-search ranking server: Google Search Console, GA4, Bing Webmaster and IndexNow, plus site crawling, page speed, and AI-visibility checks for ChatGPT, Claude and Perplexity.",
+  "mcpServers": {
+    "seo-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@cancelyoursaas/seo-mcp"
+      ]
+    }
+  }
+}
