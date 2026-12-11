@@ -1,5 +1,7 @@
 # seo-mcp
 
+[![seo-mcp MCP server](https://glama.ai/mcp/servers/CancelYourSaas/seo-mcp/badges/score.svg)](https://glama.ai/mcp/servers/CancelYourSaas/seo-mcp)
+
 An MCP server that helps your agent rank a site in **Google, Bing and AI answer engines** (ChatGPT search, Claude, Perplexity, Google AI Overviews, Copilot).
 
 - **Google**: Search Console performance (query/page/device/country/date, period compare), URL Inspection, sitemaps, GA4 reports (incl. AI referral traffic), PageSpeed / Core Web Vitals
@@ -73,6 +75,10 @@ All engine functions are stateless: Google calls take a `GoogleAuth` (`{ getAcce
 npm install && npm run build && npm test   # Node ≥ 22.18 (runs .ts tests natively)
 # From source: use `node dist/cli.js` in place of `npx -y @cancelyoursaas/seo-mcp`
 ```
+
+## Try it on Glama
+
+[seo-mcp on Glama](https://glama.ai/mcp/servers/CancelYourSaas/seo-mcp) lists every tool this server exposes with its quality score, and you can test it online in the [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
 
 ## License
 
