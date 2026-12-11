@@ -58,6 +58,10 @@
     "access": "public"
   },
   "homepage": "https://cancelyoursaas.com/mcp/seo-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CancelYourSaas/seo-mcp.git"
+  },
   "bugs": {
     "email": "support@cancelyoursaas.com"
   },
