@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.CancelYourSaas/seo-mcp",
+  "title": "SEO MCP",
+  "description": "Search Console, GA4, Bing, IndexNow, site crawls and AI-search visibility checks for your AI.",
+  "repository": {
+    "url": "https://github.com/CancelYourSaas/seo-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://cancelyoursaas.com/mcp/seo-mcp",
+  "version": "0.3.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@cancelyoursaas/seo-mcp",
+      "version": "0.3.2",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
