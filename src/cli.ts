@@ -8,8 +8,6 @@
  *   seo-mcp login indexnow <key>     IndexNow key (host it at https://<site>/<key>.txt)
  *   seo-mcp login pagespeed <key>    Google API key for PageSpeed Insights
  *   seo-mcp login anthropic <key>    Claude key for AI-visibility checks + written tips
- *   seo-mcp login <key>              All-Access licence key (unlocks seo_audit, ai_visibility_check)
- *   seo-mcp licence                  show licence status
  *   seo-mcp status                   show what's connected
  */
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
@@ -18,7 +16,6 @@ import { createMcpHandler } from "@modelcontextprotocol/server";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import { configPath, contextFromConfig, loadConfig, saveConfig } from "./config.ts";
 import { exchangeGoogleCode, googleAuthUrl } from "./google/oauth.ts";
-import { licenceFilePath, licenceStatus, saveLicenceKey, verifyLicence } from "./licence.ts";
 import { createSeoServer, runSeoTool } from "./server.ts";
 
 const [cmd, sub, value] = process.argv.slice(2);
@@ -102,31 +99,15 @@ async function main() {
   }
   if (cmd === "http") return serveHttp(Number(process.argv[process.argv.indexOf("--port") + 1]) || 3100);
   if (cmd === "status") return void console.log(JSON.stringify(await runSeoTool("status", {}, contextFromConfig()), null, 2));
-  if (cmd === "licence") {
-    const st = licenceStatus();
-    if (!st.ok) return log(st.reason === "missing" ? `Licence: missing (run: seo-mcp login <key>, or set CANCELYOURSAAS_KEY)` : `Licence: invalid (${st.reason})`);
-    const { plan, sub, exp } = st.licence;
-    return log(`Licence: valid\nPlan: ${plan}\nCustomer: ${sub}\nExpires: ${exp === null ? "never" : new Date(exp * 1000).toISOString().slice(0, 10)}`);
-  }
   if (cmd === "login") {
     const keys: Record<string, keyof ReturnType<typeof loadConfig>> = { bing: "bingApiKey", indexnow: "indexNowKey", pagespeed: "pagespeedKey", anthropic: "anthropicKey" };
-    if (sub && sub !== "google" && !keys[sub]) {
-      const v = verifyLicence(sub);
-      if (!v.ok) {
-        log(`Invalid licence key: ${v.reason}.`);
-        process.exitCode = 1;
-        return;
-      }
-      saveLicenceKey(sub);
-      return log(`Licence saved to ${licenceFilePath()}\nPlan: ${v.licence.plan}\nCustomer: ${v.licence.sub}`);
-    }
     if (sub === "google") return loginGoogle();
     if (sub && keys[sub] && value) {
       saveConfig({ [keys[sub]]: value.trim() });
       return log(`Saved ${sub} key to ${configPath()}`);
     }
   }
-  log("Usage: seo-mcp [http [--port N] | status | login google | login <bing|indexnow|pagespeed|anthropic> <key> | login <licence-key> | licence]");
+  log("Usage: seo-mcp [http [--port N] | status | login google | login <bing|indexnow|pagespeed|anthropic> <key>]");
   process.exitCode = 1;
 }
 

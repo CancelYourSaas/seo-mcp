@@ -17,6 +17,5 @@ export { generateTips } from "./audit/tips.ts";
 export { scoreAudit, type ScoredFinding, type AuditBundle } from "./audit/score.ts";
 export { buildChartMetrics, filterScopedFindings, siteHostFromGsc, urlMatchesSite, type ChartMetrics } from "./audit/metrics.ts";
 export { seoTools, SeoToolError, type SeoTool } from "./tools.ts";
-export { verifyLicence, licenceStatus, LICENCE_PUBLIC_KEY, type LicenceInfo, type LicenceCheck } from "./licence.ts";
 export { createSeoServer, runSeoTool, SERVER_INSTRUCTIONS } from "./server.ts";
 export { contextFromConfig, loadConfig, saveConfig, configPath, type SeoConfig, type ToolContext } from "./config.ts";
