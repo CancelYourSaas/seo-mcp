@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "seo": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@cancelyoursaas/seo-mcp@0.3.2"
+      ]
+    }
+  }
+}

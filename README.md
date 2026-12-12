@@ -76,6 +76,14 @@ npm install && npm run build && npm test   # Node ≥ 22.18 (runs .ts tests nati
 # From source: use `node dist/cli.js` in place of `npx -y @cancelyoursaas/seo-mcp`
 ```
 
+## Install as a Claude plugin
+
+The `plugin/` folder is a Claude plugin bundle (`plugin/.claude-plugin/plugin.json` and `plugin/.mcp.json`). Installing it registers this server as `seo`, started with `npx -y @cancelyoursaas/seo-mcp@0.3.2`. The version is pinned to the release the plugin was published with. It needs Node 18+.
+
+The plugin folder is not part of the npm package and adds no hooks, commands or settings of its own.
+
+What it runs and contacts. The plugin runs the npm package above. It fetches the sites you point it at (robots.txt, sitemaps, pages). After `login google` it calls the Search Console and GA4 APIs with read-only scopes; `page_speed` calls Google's PageSpeed API; Bing Webmaster and IndexNow are called only with your Bing key or IndexNow key, and `bing_submit_urls` and `indexnow_submit` send URL lists to Bing. When an Anthropic key is configured (`login anthropic`, or `ANTHROPIC_API_KEY` / `ANTHROPIC_AUTH_TOKEN` in the environment), `ai_visibility_check` sends your prompts to the Anthropic API, and `seo_audit` sends a summary of the audit (site name, URLs, queries and metrics) to write its action plan. `GOOGLE_API_KEY` in the environment is used as the PageSpeed key. Keys and the Google refresh token are stored in `~/.config/seo-mcp/config.json` (mode 0600). The optional HTTP mode is not started by the plugin. The server has no telemetry.
+
 ## Try it on Glama
 
 [seo-mcp on Glama](https://glama.ai/mcp/servers/CancelYourSaas/seo-mcp) lists every tool this server exposes with its quality score, and you can test it online in the [MCP Inspector](https://glama.ai/mcp/inspector) before installing.

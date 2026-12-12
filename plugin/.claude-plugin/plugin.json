@@ -1,0 +1,22 @@
+{
+  "name": "seo-mcp",
+  "version": "0.3.2",
+  "description": "SEO and AI-search ranking server: Google Search Console, GA4, Bing Webmaster and IndexNow, plus site crawling, page speed, and AI-visibility checks for ChatGPT, Claude and Perplexity.",
+  "author": {
+    "name": "CancelYourSaaS",
+    "url": "https://cancelyoursaas.com"
+  },
+  "homepage": "https://cancelyoursaas.com/mcp/seo-mcp",
+  "repository": "https://github.com/CancelYourSaas/seo-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "seo",
+    "ai-search",
+    "search-console",
+    "google-analytics",
+    "bing-webmaster",
+    "indexnow",
+    "llms-txt"
+  ]
+}
