@@ -1,5 +1,7 @@
 # seo-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cancelyoursaas-seo-mcp-3e0b556e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cancelyoursaas-seo-mcp-3e0b556e)
+
 [![seo-mcp MCP server](https://glama.ai/mcp/servers/CancelYourSaas/seo-mcp/badges/score.svg)](https://glama.ai/mcp/servers/CancelYourSaas/seo-mcp)
 
 An MCP server that helps your agent rank a site in **Google, Bing and AI answer engines** (ChatGPT search, Claude, Perplexity, Google AI Overviews, Copilot).
